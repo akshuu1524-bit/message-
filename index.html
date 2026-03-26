@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 💌</title>
+
+<style>
+body {
+  background: linear-gradient(to top, #ffd6e0, #ffeef5);
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  padding-top: 100px;
+  overflow: hidden;
+}
+
+#box {
+  background: white;
+  display: inline-block;
+  padding: 20px 30px;
+  border-radius: 25px;
+  box-shadow: 0 0 20px rgba(255,182,193,0.5);
+  max-width: 300px;
+}
+
+#text {
+  font-size: 18px;
+  color: #ff4d6d;
+  min-height: 80px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ff8fab;
+  color: white;
+  cursor: pointer;
+}
+
+.heart {
+  position: absolute;
+  color: pink;
+  animation: float 5s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(-600px); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+  <div id="text"></div>
+  <button onclick="next()">click carefully 👀💗</button>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="your-music-link.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let messages = [
+"hey ! 💌",
+"i really don't know how to say this...",
+"but after a lot of debate with myself...",
+"i'm finally gonna tell you this...",
+"i'm falling for u yrr 💗",
+"like yk i'm never really going to accept it...",
+"but look i'm telling u this 🥺",
+"and if u don't like me back it's okay...",
+"ik it's not always possible...",
+"that two people have feelings for each other...",
+"but if your answer is yes...",
+"then mr. saksham tiwari...",
+"i want u to be my forever 💞",
+"i love you chamgadar 🦇💖",
+"don’t break my heart okay? 🥺💗"
+];
+
+let i = 0;
+
+function typeText(text, index = 0) {
+  if(index < text.length){
+    document.getElementById("text").innerHTML += text.charAt(index);
+    setTimeout(() => typeText(text, index + 1), 40);
+  }
+}
+
+function next(){
+  if(i == 0){
+    document.getElementById("music").play();
+  }
+  if(i < messages.length){
+    document.getElementById("text").innerHTML = "";
+    typeText(messages[i]);
+    i++;
+  }
+}
+
+// floating hearts
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}, 500);
+</script>
+
+</body>
+</html>
